@@ -1,6 +1,7 @@
 import {renderLegacyMonster, renderPetSvg, renderCharmSvg, renderEggSvg} from './character-companions.js';
 import {renderAvatarSvg, renderAvatarItemSvg, downloadAvatarPng} from './character-avatar.js';
 import './character-ui.js';
+import {withPublishedVocabulary,isPublishedWord,isPublishedCategory} from './main-vocabulary.js?v=20261213.1';
 let legacyCollectionPage = null;
 let initializeApp;
 let getAuth;
@@ -553,6 +554,7 @@ async function init() {
 
   await loadDefaultWords();
   loadLocalState();
+  applyPublishedVocabulary();
   ensureDailyMission();
   saveLocal();
   render();
@@ -620,6 +622,12 @@ async function loadDefaultWords() {
   }
 }
 
+function applyPublishedVocabulary() {
+  const merged = withPublishedVocabulary(state.categories, state.words, Boolean(globalThis.HEATHER_DEMO));
+  state.categories = merged.categories;
+  state.words = merged.words;
+}
+
 function loadLocalState() {
   const saved = safeJson(localStorage.getItem(LOCAL_KEY), {}) || {};
   state.player = normalizePlayer({ ...state.player, ...(saved.player || {}) });
@@ -685,11 +693,12 @@ async function seedDefaultDataIfEmpty() {
   const snap = await getDocs(query(wordsRef, limit(1)));
 
   if (!snap.empty) return;
-  if (!state.words.length) return;
+  const seedWords = state.words.filter(word => !isPublishedWord(word.id));
+  if (!seedWords.length) return;
 
   const batch = writeBatch(firebase.db);
 
-  for (const category of state.categories.filter((item) => item.id !== "all")) {
+  for (const category of state.categories.filter((item) => item.id !== "all" && !isPublishedCategory(item.id))) {
     batch.set(doc(firebase.db, "classes", firebase.classId, "categories", category.id), {
       name: category.name,
       emoji: category.emoji,
@@ -698,7 +707,7 @@ async function seedDefaultDataIfEmpty() {
     });
   }
 
-  for (const word of state.words) {
+  for (const word of seedWords) {
     batch.set(doc(firebase.db, "classes", firebase.classId, "words", word.id), {
       word: word.word,
       meaning: word.meaning,
@@ -726,6 +735,7 @@ function subscribeFirebase() {
 
     state.words = [];
     mergeWords(remoteWords);
+    applyPublishedVocabulary();
     render();
     if (state.screen === "game") startRound();
     else if (!state.currentWord) newQuestion();
@@ -739,6 +749,7 @@ function subscribeFirebase() {
 
     state.categories = [DEFAULT_CATEGORY, CUSTOM_CATEGORY];
     mergeCategories(remoteCategories);
+    applyPublishedVocabulary();
     render();
   }, markSyncFailure);
 
@@ -1176,7 +1187,7 @@ function renderWordList() {
         <b>${escapeHtml(word.word)}</b>
         <small>${escapeHtml(word.meaning || "뜻 입력")} · ${escapeHtml(getCategoryLabel(word.categoryId))}</small>
       </div>
-      <button class="delete-btn" data-delete="${escapeHtml(word.id)}">삭제</button>
+      ${isPublishedWord(word.id) ? `<small>교재 단어</small>` : `<button class="delete-btn" data-delete="${escapeHtml(word.id)}">삭제</button>`}
     </div>
   `).join("")}
   `;
@@ -3021,6 +3032,7 @@ async function deleteSelectedCategory() {
 }
 
 async function deleteWord(wordId) {
+  if (isPublishedWord(wordId)) { showToast("삭제 불가", "교재 단어는 유지돼요"); return; }
   state.words = state.words.filter((word) => word.id !== wordId);
   saveLocal();
 
@@ -3038,6 +3050,7 @@ async function deleteWord(wordId) {
 }
 
 async function saveWordRemote(word) {
+  if (isPublishedWord(word.id) || isPublishedCategory(word.categoryId)) return;
   saveLocal();
 
   if (!state.firebaseReady) return;
@@ -3057,6 +3070,7 @@ async function saveWordRemote(word) {
 }
 
 async function saveCategoryRemote(category) {
+  if (isPublishedCategory(category.id)) return;
   saveLocal();
 
   if (!state.firebaseReady) return;
@@ -3387,8 +3401,9 @@ async function importData(event) {
     ? data.words.slice(0, MAX_IMPORT_WORDS)
     : [];
 
-  const importedCategories = mergeCategories(categories);
-  const importedWords = mergeWords(words);
+  const importedCategories = mergeCategories(categories.filter(c => !isPublishedCategory(c?.id)));
+  const importedWords = mergeWords(words.filter(w => !isPublishedWord(w?.id) && !isPublishedCategory(w?.categoryId)));
+  applyPublishedVocabulary();
   state.player = normalizePlayer({ ...state.player, ...(data.player || {}) });
 
   saveLocal();
@@ -3519,7 +3534,7 @@ function findWordInCategory(word, categoryId, words = state.words) {
 
 function selectedEditableCategory(categoryId) {
   const category = state.categories.find((item) => item.id === categoryId && item.id !== "all");
-  return category?.id || CUSTOM_CATEGORY.id;
+  return category && !isPublishedCategory(category.id) ? category.id : CUSTOM_CATEGORY.id;
 }
 
 function makeCategoryId() {

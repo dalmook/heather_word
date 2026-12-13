@@ -2,6 +2,7 @@ import {renderEggSvg} from './character-companions.js';
 import {showCharacterReveal,closeCharacterReveal} from './character-ui.js';
 import {CHARACTER_HOOKS} from './character-personalities.js';
 import {characterAcquisitionRecord} from './character-progress.js';
+import {withPublishedVocabulary} from './main-vocabulary.js?v=20261213.1';
 import {
   SEASON2_SCHEMA_VERSION,
   migratePlayer,
@@ -130,6 +131,7 @@ async function bootstrap() {
   app.words = mergeWords([], app.envelope.words || []);
   app.categories = mergeCategories([], app.envelope.categories || []);
   await loadBundledWords();
+  applyPublishedVocabulary();
   app.player = migratePlayer(app.envelope.player || {}, app.words, new Date());
   app.season2 = app.player.season2;
   persistSeason2({ remote: false, render: false });
@@ -205,6 +207,12 @@ function mergeCategories(current, incoming) {
   return [...map.values()];
 }
 
+function applyPublishedVocabulary() {
+  const merged = withPublishedVocabulary(app.categories, app.words, Boolean(globalThis.HEATHER_DEMO));
+  app.categories = merged.categories;
+  app.words = merged.words;
+}
+
 async function loadBundledWords() {
   try {
     const response = await fetch("./words.json", { cache: "no-store" });
@@ -264,6 +272,7 @@ async function loadRemoteWords() {
     const snapshot = await getDocs(collection(app.firebase.db, "classes", classId, "words"));
     const remoteWords = snapshot.docs.map((item) => ({ id: item.id, ...item.data() }));
     app.words = mergeWords(app.words, remoteWords);
+    applyPublishedVocabulary();
     const categoryIds = new Set(app.categories.map((category) => category.id));
     for (const word of app.words) {
       if (!categoryIds.has(word.categoryId)) {
