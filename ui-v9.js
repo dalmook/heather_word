@@ -1,5 +1,5 @@
 import {renderAvatarSvg} from './character-avatar.js';
-import {withPublishedEnvelope,prioritizePublishedCategory} from './main-vocabulary.js?v=20261213.2';
+import {withPublishedEnvelope,prioritizePublishedCategory} from './main-vocabulary.js?v=20261213.3';
 import { parentInsights, parentReportText, parentReportView, parentGuideView } from "./ui/parent-insights.js?v=12.0.0";
 import { homeView, wordResults, escapeText, gameArtwork, availableCategory } from "./ui/components.js?v=13.0.0";
 import {

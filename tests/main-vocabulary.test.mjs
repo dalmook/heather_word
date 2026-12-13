@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {PUBLISHED_CATEGORY,PUBLISHED_WORDS,withPublishedVocabulary,isPublishedWord,isPublishedCategory,withPublishedEnvelope,prioritizePublishedCategory} from '../main-vocabulary.js';
+import {PUBLISHED_CATEGORY,PUBLISHED_WORDS,withPublishedVocabulary,isPublishedWord,isPublishedCategory,withPublishedEnvelope,prioritizePublishedCategory,orderPublishedWords} from '../main-vocabulary.js';
 
 test('main curriculum matches Unit 4 source pack with stable IDs',()=>{
  const pack=JSON.parse(fs.readFileSync(new URL('../content/packs/unit-4-hobbies.json',import.meta.url),'utf8'));
@@ -45,4 +45,18 @@ test('shell storage snapshot exposes curriculum even though base words are not s
  assert.equal(JSON.stringify(saved),before);
  assert.equal(deriveSnapshot(withPublishedEnvelope(saved,true)).wordCount,8);
  assert.match(fs.readFileSync(new URL('../ui-v9.js',import.meta.url),'utf8'),/function readEnvelope\(\) \{ return withPublishedEnvelope/);
+});
+
+test('Unit 4 card and library preserve all 20 words in textbook photo order',async()=>{
+ const expected=["knit","embroidery","chess","board game","draw","build models","card game","computer game","puzzle","listen to music","play sports","sing","watch tv","go see a movie","read books","play with dolls","photograph","surf the internet","shopping","collect miniature cars"];
+ const {deriveSnapshot}=await import('../ui-v9-core.js');
+ const {wordResults}=await import('../ui/components.js');
+ const old=[{id:'z',word:'zebra',categoryId:'old'},{id:'a',word:'apple',categoryId:'old'}];
+ const merged=withPublishedVocabulary([],old);
+ assert.deepEqual(merged.words.filter(w=>w.categoryId===PUBLISHED_CATEGORY.id).map(w=>w.word),expected);
+ assert.deepEqual(merged.words.filter(w=>w.categoryId==='old').map(w=>w.word),['apple','zebra']);
+ assert.deepEqual(orderPublishedWords([...merged.words].reverse()),merged.words);
+ const snapshot=deriveSnapshot(withPublishedEnvelope({words:old}));
+ assert.deepEqual(wordResults(snapshot.words,'',PUBLISHED_CATEGORY.id).items.map(w=>w.word),expected);
+ assert.match(fs.readFileSync(new URL('../app.js',import.meta.url),'utf8'),/state.words = orderPublishedWords\(\[\.\.\.map.values\(\)\]\)/);
 });

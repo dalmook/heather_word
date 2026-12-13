@@ -165,6 +165,15 @@ export const PUBLISHED_WORDS = Object.freeze([
   }
 ].map(Object.freeze));
 const wordIds = new Set(PUBLISHED_WORDS.map(w=>w.id));
+// Preserve existing alphabetical order for other vocabulary; Unit 4 follows
+// the textbook's left column top-to-bottom, then right column top-to-bottom.
+export function orderPublishedWords(words) {
+  const byId = new Map(words.map(w=>[w.id,w]));
+  return [
+    ...words.filter(w=>!wordIds.has(w.id)).sort((a,b)=>a.word.localeCompare(b.word)),
+    ...PUBLISHED_WORDS.flatMap(w=>byId.has(w.id)?[byId.get(w.id)]:[])
+  ];
+}
 export const isPublishedWord = id => wordIds.has(id);
 export const isPublishedCategory = id => id === PUBLISHED_CATEGORY.id;
 export function withPublishedVocabulary(categories, words, demo = false) {
@@ -173,7 +182,7 @@ export function withPublishedVocabulary(categories, words, demo = false) {
   const items = new Map(words.map(w=>[w.id,w]));
   cats.set(PUBLISHED_CATEGORY.id,{...PUBLISHED_CATEGORY});
   for(const w of PUBLISHED_WORDS) items.set(w.id,{...w});
-  return {categories:[...cats.values()],words:[...items.values()].sort((a,b)=>a.word.localeCompare(b.word))};
+  return {categories:[...cats.values()],words:orderPublishedWords([...items.values()])};
 }
 
 // The main shell reads a storage envelope that intentionally excludes base

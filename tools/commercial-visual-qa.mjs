@@ -81,7 +81,14 @@ try {
   assert.equal(card.screen,'card');
   assert.equal(card.category,'unit-4-hobbies');
   assert.equal(card.words.length,20);
-  assert.ok(card.words.some(w=>w.word===card.word.trim().toLowerCase()),'Card is one of the 20 published words');
+  const photoOrder=["knit","embroidery","chess","board game","draw","build models","card game","computer game","puzzle","listen to music","play sports","sing","watch tv","go see a movie","read books","play with dolls","photograph","surf the internet","shopping","collect miniature cars"];
+  assert.deepEqual(card.words.map(w=>w.word),photoOrder,'All 20 cards follow textbook order');
+  assert.equal(card.word.trim().toLowerCase(),'knit','First card is knit');
+  await evaluate("document.querySelector('#nextCardBtn').click()");await pause(100);
+  assert.equal((await evaluate("document.querySelector('#cardWord').textContent")).trim().toLowerCase(),'embroidery','Second card is embroidery');
+  await evaluate("document.querySelector('#prevCardBtn').click()");await pause(100);
+  assert.equal((await evaluate("document.querySelector('#cardWord').textContent")).trim().toLowerCase(),'knit','Previous returns to knit');
+  report.checks.push('Unit 4: all 20 textbook words in order; actual next/previous card verified');
   await capture('verified-unit4-card-390.png');
   report.checks.push('Unit 4: first visible main topic, 20 words, opens real learning card');
   assert.equal(report.consoleErrors.length,0,'No runtime or console errors');

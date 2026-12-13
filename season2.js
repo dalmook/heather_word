@@ -2,7 +2,7 @@ import {renderEggSvg} from './character-companions.js';
 import {showCharacterReveal,closeCharacterReveal} from './character-ui.js';
 import {CHARACTER_HOOKS} from './character-personalities.js';
 import {characterAcquisitionRecord} from './character-progress.js';
-import {withPublishedVocabulary} from './main-vocabulary.js?v=20261213.1';
+import {withPublishedVocabulary} from './main-vocabulary.js?v=20261213.3';
 import {
   SEASON2_SCHEMA_VERSION,
   migratePlayer,

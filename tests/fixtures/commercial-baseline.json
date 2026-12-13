@@ -203,7 +203,7 @@
     "unlockManageScreen",
     "updateTypingModeClass"
   ],
-  "appFunctionsSha": "21501894a3b6c7c4864830364ff68e33b6758267941a4c7ab7bde05738070efe",
+  "appFunctionsSha": "798e83be9bd37243578ec3f8975cd5159c7f0cd3c4849dd9628afae5bcd0f5d5",
   "curriculumUpdate": {
     "commit": "c9e3ad1669bfd8a699d6fd84114fb715873584b3",
     "reason": "Read-only Unit 4 curriculum overlay in main app; all other pre-existing function bodies verified unchanged against previous commit.",
@@ -217,6 +217,12 @@
       "saveCategoryRemote",
       "importData",
       "selectedEditableCategory"
+    ]
+  },
+  "curriculumOrderingUpdate": {
+    "reason": "Preserve textbook sequence across word merges without changing other functions.",
+    "changedFunctions": [
+      "mergeWords"
     ]
   }
 }

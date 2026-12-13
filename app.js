@@ -1,7 +1,7 @@
 import {renderLegacyMonster, renderPetSvg, renderCharmSvg, renderEggSvg} from './character-companions.js';
 import {renderAvatarSvg, renderAvatarItemSvg, downloadAvatarPng} from './character-avatar.js';
 import './character-ui.js';
-import {withPublishedVocabulary,isPublishedWord,isPublishedCategory} from './main-vocabulary.js?v=20261213.1';
+import {withPublishedVocabulary,isPublishedWord,isPublishedCategory,orderPublishedWords} from './main-vocabulary.js?v=20261213.3';
 let legacyCollectionPage = null;
 let initializeApp;
 let getAuth;
@@ -1020,7 +1020,7 @@ function mergeWords(words) {
     map.set(id, normalized);
     merged.push(normalized);
   }
-  state.words = [...map.values()].sort((a, b) => a.word.localeCompare(b.word));
+  state.words = orderPublishedWords([...map.values()]);
   return merged;
 }
 
