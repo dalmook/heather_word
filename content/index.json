@@ -8,6 +8,10 @@
     {
       "id": "unit-2-clothing-store",
       "file": "packs/unit-2-clothing-store.json"
+    },
+    {
+      "id": "unit-4-hobbies",
+      "file": "packs/unit-4-hobbies.json"
     }
   ]
 }

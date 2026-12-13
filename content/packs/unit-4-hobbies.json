@@ -1,0 +1,228 @@
+{
+  "schemaVersion": 1,
+  "id": "unit-4-hobbies",
+  "title": "Unit 4 취미",
+  "description": "교재 74쪽 · 취미 영어 단어 및 표현 20개",
+  "words": [
+    {
+      "id": "unit4-hobbies-knit",
+      "word": "knit",
+      "meaning": "뜨개질하다",
+      "category": "취미",
+      "emoji": "🧶",
+      "image": "",
+      "audio": "",
+      "example": "",
+      "exampleMeaning": ""
+    },
+    {
+      "id": "unit4-hobbies-embroidery",
+      "word": "embroidery",
+      "meaning": "자수",
+      "category": "취미",
+      "emoji": "🪡",
+      "image": "",
+      "audio": "",
+      "example": "",
+      "exampleMeaning": ""
+    },
+    {
+      "id": "unit4-hobbies-chess",
+      "word": "chess",
+      "meaning": "체스",
+      "category": "취미",
+      "emoji": "♟️",
+      "image": "",
+      "audio": "",
+      "example": "",
+      "exampleMeaning": ""
+    },
+    {
+      "id": "unit4-hobbies-board-game",
+      "word": "board game",
+      "meaning": "보드 게임",
+      "category": "취미",
+      "emoji": "🎲",
+      "image": "",
+      "audio": "",
+      "example": "",
+      "exampleMeaning": ""
+    },
+    {
+      "id": "unit4-hobbies-draw",
+      "word": "draw",
+      "meaning": "그리다",
+      "category": "취미",
+      "emoji": "🎨",
+      "image": "",
+      "audio": "",
+      "example": "",
+      "exampleMeaning": ""
+    },
+    {
+      "id": "unit4-hobbies-build-models",
+      "word": "build models",
+      "meaning": "모형을 조립하다",
+      "category": "취미",
+      "emoji": "🛠️",
+      "image": "",
+      "audio": "",
+      "example": "",
+      "exampleMeaning": ""
+    },
+    {
+      "id": "unit4-hobbies-card-game",
+      "word": "card game",
+      "meaning": "카드 게임",
+      "category": "취미",
+      "emoji": "🃏",
+      "image": "",
+      "audio": "",
+      "example": "",
+      "exampleMeaning": ""
+    },
+    {
+      "id": "unit4-hobbies-computer-game",
+      "word": "computer game",
+      "meaning": "컴퓨터 게임",
+      "category": "취미",
+      "emoji": "🎮",
+      "image": "",
+      "audio": "",
+      "example": "",
+      "exampleMeaning": ""
+    },
+    {
+      "id": "unit4-hobbies-puzzle",
+      "word": "puzzle",
+      "meaning": "퍼즐",
+      "category": "취미",
+      "emoji": "🧩",
+      "image": "",
+      "audio": "",
+      "example": "",
+      "exampleMeaning": ""
+    },
+    {
+      "id": "unit4-hobbies-listen-to-music",
+      "word": "listen to music",
+      "meaning": "음악을 듣다",
+      "category": "취미",
+      "emoji": "🎧",
+      "image": "",
+      "audio": "",
+      "example": "",
+      "exampleMeaning": ""
+    },
+    {
+      "id": "unit4-hobbies-play-sports",
+      "word": "play sports",
+      "meaning": "운동을 하다",
+      "category": "취미",
+      "emoji": "⚽",
+      "image": "",
+      "audio": "",
+      "example": "",
+      "exampleMeaning": ""
+    },
+    {
+      "id": "unit4-hobbies-sing",
+      "word": "sing",
+      "meaning": "노래하다",
+      "category": "취미",
+      "emoji": "🎤",
+      "image": "",
+      "audio": "",
+      "example": "",
+      "exampleMeaning": ""
+    },
+    {
+      "id": "unit4-hobbies-watch-tv",
+      "word": "watch TV",
+      "meaning": "텔레비전을 보다",
+      "category": "취미",
+      "emoji": "📺",
+      "image": "",
+      "audio": "",
+      "example": "",
+      "exampleMeaning": ""
+    },
+    {
+      "id": "unit4-hobbies-go-see-a-movie",
+      "word": "go see a movie",
+      "meaning": "영화를 보러 가다",
+      "category": "취미",
+      "emoji": "🎬",
+      "image": "",
+      "audio": "",
+      "example": "",
+      "exampleMeaning": ""
+    },
+    {
+      "id": "unit4-hobbies-read-books",
+      "word": "read books",
+      "meaning": "책을 읽다",
+      "category": "취미",
+      "emoji": "📚",
+      "image": "",
+      "audio": "",
+      "example": "",
+      "exampleMeaning": ""
+    },
+    {
+      "id": "unit4-hobbies-play-with-dolls",
+      "word": "play with dolls",
+      "meaning": "인형을 가지고 놀다",
+      "category": "취미",
+      "emoji": "🧸",
+      "image": "",
+      "audio": "",
+      "example": "",
+      "exampleMeaning": ""
+    },
+    {
+      "id": "unit4-hobbies-photograph",
+      "word": "photograph",
+      "meaning": "사진",
+      "category": "취미",
+      "emoji": "📷",
+      "image": "",
+      "audio": "",
+      "example": "",
+      "exampleMeaning": ""
+    },
+    {
+      "id": "unit4-hobbies-surf-the-internet",
+      "word": "surf the Internet",
+      "meaning": "인터넷 검색을 하다",
+      "category": "취미",
+      "emoji": "💻",
+      "image": "",
+      "audio": "",
+      "example": "",
+      "exampleMeaning": ""
+    },
+    {
+      "id": "unit4-hobbies-shopping",
+      "word": "shopping",
+      "meaning": "쇼핑",
+      "category": "취미",
+      "emoji": "🛍️",
+      "image": "",
+      "audio": "",
+      "example": "",
+      "exampleMeaning": ""
+    },
+    {
+      "id": "unit4-hobbies-collect-miniature-cars",
+      "word": "collect miniature cars",
+      "meaning": "모형 자동차를 수집하다",
+      "category": "취미",
+      "emoji": "🚗",
+      "image": "",
+      "audio": "",
+      "example": "",
+      "exampleMeaning": ""
+    }
+  ]
+}
