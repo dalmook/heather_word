@@ -17,7 +17,7 @@
   ],
   "functions": {
     "loadSeason2FirebaseRuntime": "38fb0670dfdd73d0533f5eb810b96efd608c2cd005d9fbe888cfa97c52f552d7",
-    "bootstrap": "3d60ea7c0b564b02f02fba8e41f72a1296a3a976610725d366f033d83a5f88e1",
+    "bootstrap": "9ee34c2ba05f6a18c52bcc2b7bb979292705d1038b7043514eeb1c4b8c486e39",
     "waitForBaseApp": "3af60073d9e165167cc591ad28999637bcd15b1c81402b1c9a6120824f45b526",
     "readEnvelope": "80352804ac26a1a73c8c07336c9ba5dbf6b66faaab25dd9b179c3791763c8437",
     "mergeWords": "1b11435683903c290769a65c165676987ff9345e917e7e714133eaf1198a0a64",
@@ -25,7 +25,7 @@
     "loadBundledWords": "76397e7dfb0005ba65be49ff43f3392d83ba90cf676510c29196f129eddcf529",
     "setupFirebase": "81657767a63fc819fcff82d95e2fc111de1dc2c30cc8101346e1195cf0e70dfe",
     "waitForFirebaseUser": "6704bc2ae1025edd83b672ef4bde6c6f45976eaf05b7a1aded48aba8bb677763",
-    "loadRemoteWords": "1b2c84303e6cad46a9c3cd3749a3495f401c9194d20e4b6305bf4e240d0b7006",
+    "loadRemoteWords": "5c389e12126158d361508d883e56ac9782d077d602ba9f7feb0e835599da4c61",
     "loadRemoteSeason2": "125b2b7508dfcde8d3bc7b81c06ffd0ee97112b4c27a52b348de25f0c56cfb31",
     "touchSeason2": "6bf94e5ad9d3b580d5c26f6047b48c012c895761412e990ed97c92aaf17cab03",
     "persistSeason2": "8729cf2e5193242c358dd93a3590fd7b7bebca48ced53a278f7579d098562fc0",
@@ -96,5 +96,13 @@
     "deterministicShuffle": "aa0861edbf4bc19822972ecbdcb34e113258a291dfdc60d8828506f7f44adbb4",
     "escapeHtml": "bd3dc2b9169830eca94feccf0596727b33ff3e9950197e3ea920a4a21e94fc68",
     "escapeAttr": "43a879b565e548c7b936067b32c9bc640ee50d454bcdf1a6f392087a9924f318"
+  },
+  "curriculumUpdate": {
+    "commit": "c9e3ad1669bfd8a699d6fd84114fb715873584b3",
+    "reason": "Explicit curriculum overlay at bootstrap and remote refresh; all other function bodies unchanged.",
+    "changedFunctions": [
+      "bootstrap",
+      "loadRemoteWords"
+    ]
   }
 }

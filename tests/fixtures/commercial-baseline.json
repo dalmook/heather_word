@@ -203,5 +203,20 @@
     "unlockManageScreen",
     "updateTypingModeClass"
   ],
-  "appFunctionsSha": "e30c316198b9b04edad3641291cab1a142fc027a5abba3180023c27ec1eed1a9"
+  "appFunctionsSha": "21501894a3b6c7c4864830364ff68e33b6758267941a4c7ab7bde05738070efe",
+  "curriculumUpdate": {
+    "commit": "c9e3ad1669bfd8a699d6fd84114fb715873584b3",
+    "reason": "Read-only Unit 4 curriculum overlay in main app; all other pre-existing function bodies verified unchanged against previous commit.",
+    "changedFunctions": [
+      "init",
+      "seedDefaultDataIfEmpty",
+      "subscribeFirebase",
+      "renderWordList",
+      "deleteWord",
+      "saveWordRemote",
+      "saveCategoryRemote",
+      "importData",
+      "selectedEditableCategory"
+    ]
+  }
 }
