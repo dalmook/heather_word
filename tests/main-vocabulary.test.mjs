@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {PUBLISHED_CATEGORY,PUBLISHED_WORDS,withPublishedVocabulary,isPublishedWord,isPublishedCategory} from '../main-vocabulary.js';
+import {PUBLISHED_CATEGORY,PUBLISHED_WORDS,withPublishedVocabulary,isPublishedWord,isPublishedCategory,withPublishedEnvelope,prioritizePublishedCategory} from '../main-vocabulary.js';
 
 test('main curriculum matches Unit 4 source pack with stable IDs',()=>{
  const pack=JSON.parse(fs.readFileSync(new URL('../content/packs/unit-4-hobbies.json',import.meta.url),'utf8'));
@@ -31,4 +31,18 @@ test('both main learning engines reapply published data after remote words load'
  assert.match(app,/seedWords = state.words.filter\(word => !isPublishedWord\(word.id\)\)/);
  assert.match(s2,/await loadBundledWords\(\);\s*applyPublishedVocabulary\(\);/);
  assert.match(s2,/app.words = mergeWords\(app.words, remoteWords\);\s*applyPublishedVocabulary\(\);/);
+});
+
+test('shell storage snapshot exposes curriculum even though base words are not saved',async()=>{
+ const {deriveSnapshot}=await import('../ui-v9-core.js');
+ const saved={player:{score:42,progress:{existing:{correct:3}}},categories:Array.from({length:8},(_,i)=>({id:'cat'+i,name:'주제 '+i})),words:Array.from({length:8},(_,i)=>({id:'w'+i,word:'apple'+i,meaning:'사과',categoryId:'cat'+i}))};
+ const before=JSON.stringify(saved);
+ const snapshot=deriveSnapshot(withPublishedEnvelope(saved));
+ assert.equal(snapshot.wordCount,28);
+ assert.equal(snapshot.categories.find(c=>c.id===PUBLISHED_CATEGORY.id).count,20);
+ assert.equal(prioritizePublishedCategory(snapshot.categories.filter(c=>c.id!=='all'&&c.count>0))[0].id,PUBLISHED_CATEGORY.id);
+ assert.equal(snapshot.score,42);
+ assert.equal(JSON.stringify(saved),before);
+ assert.equal(deriveSnapshot(withPublishedEnvelope(saved,true)).wordCount,8);
+ assert.match(fs.readFileSync(new URL('../ui-v9.js',import.meta.url),'utf8'),/function readEnvelope\(\) \{ return withPublishedEnvelope/);
 });

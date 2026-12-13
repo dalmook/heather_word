@@ -69,6 +69,21 @@ try {
   await send('Input.dispatchMouseEvent',{type:'mouseReleased',button:'left',clickCount:1,...targetPoint});await pause(300);
   assert.equal(await evaluate("document.querySelector('#hw9App').dataset.tab"),'learn');
   report.checks.push('real pointer navigation hit target');
+  // Verify the actual published topic, not merely successful route navigation.
+  const topic='[data-hw9-category="unit-4-hobbies"]';
+  const curriculum=await evaluate(`(()=>{const s=window.HeatherWordUI.getSnapshot();const b=document.querySelector('${topic}');return {count:s.categories.find(c=>c.id==='unit-4-hobbies')?.count,first:document.querySelector('[data-hw9-category]')?.dataset.hw9Category,visible:!!b&&b.getBoundingClientRect().height>0,label:b?.textContent}})()`);
+  assert.equal(curriculum.count,20,'Published topic has 20 words in main shell');
+  assert.equal(curriculum.first,'unit-4-hobbies','Published topic is first, not hidden by the six-topic limit');
+  assert.ok(curriculum.visible&&curriculum.label.includes('Unit 4 취미'),'Published topic visible');
+  await capture('verified-unit4-topic-390.png');
+  await evaluate(`document.querySelector('${topic}').click()`);await pause(300);
+  const card=await evaluate("(()=>{const s=window.HeatherWordLegacyBridge.getSnapshot();return {screen:s.screen,category:s.selectedCategoryId,words:s.words.filter(w=>w.categoryId==='unit-4-hobbies'),word:document.querySelector('#cardWord')?.textContent}})()");
+  assert.equal(card.screen,'card');
+  assert.equal(card.category,'unit-4-hobbies');
+  assert.equal(card.words.length,20);
+  assert.ok(card.words.some(w=>w.word===card.word.trim().toLowerCase()),'Card is one of the 20 published words');
+  await capture('verified-unit4-card-390.png');
+  report.checks.push('Unit 4: first visible main topic, 20 words, opens real learning card');
   assert.equal(report.consoleErrors.length,0,'No runtime or console errors');
   report.passed=true;
 } catch(error) {report.passed=false;report.failure=error.stack;process.exitCode=1;}

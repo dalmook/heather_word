@@ -73,7 +73,7 @@ window.HEATHER_FIREBASE_CONFIG = {
     if (document.querySelector(`script[data-${marker}]`)) return;
     const script = document.createElement("script");
     script.type = "module";
-    script.src = `${src}?v=${src === "./season2.js" ? RELEASE + "-unit4.1" : RELEASE}`;
+    script.src = `${src}?v=${src === "./ui-v9.js" ? RELEASE + "-unit4.2" : src === "./season2.js" ? RELEASE + "-unit4.1" : RELEASE}`;
     script.setAttribute(`data-${marker}`, RELEASE);
     document.body.appendChild(script);
   }

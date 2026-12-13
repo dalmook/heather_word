@@ -1,4 +1,5 @@
 import {renderAvatarSvg} from './character-avatar.js';
+import {withPublishedEnvelope,prioritizePublishedCategory} from './main-vocabulary.js?v=20261213.2';
 import { parentInsights, parentReportText, parentReportView, parentGuideView } from "./ui/parent-insights.js?v=12.0.0";
 import { homeView, wordResults, escapeText, gameArtwork, availableCategory } from "./ui/components.js?v=13.0.0";
 import {
@@ -136,7 +137,7 @@ function greeting() {
   if (hour < 17) return "오늘도 반가워!";
   return "만나서 반가워!";
 }
-function readEnvelope() { return safeJson(localStorage.getItem(LOCAL_KEY), {}); }
+function readEnvelope() { return withPublishedEnvelope(safeJson(localStorage.getItem(LOCAL_KEY), {}), Boolean(globalThis.HEATHER_DEMO)); }
 function connectionState() {
   if (globalThis.HEATHER_DEMO) return {state:"local",label:"무료 체험 · 기기 저장"};
   const text = document.querySelector("#syncStatus")?.textContent || "";
@@ -235,7 +236,7 @@ function progressBar(percent, label = "") {
 function renderHome() { return homeView(app.snapshot, { icon, partnerMarkup, missionCta, avatarMarkup: s => renderAvatarSvg(s.player.equippedAvatar, window.HEATHER_AVATAR_PARTS || [], {background:false}) }); }
 
 function categoryRows(snapshot) {
-  const categories = snapshot.categories.filter((category) => category.id !== "all" && category.count > 0);
+  const categories = prioritizePublishedCategory(snapshot.categories.filter((category) => category.id !== "all" && category.count > 0));
   const visible = app.showAllCategories ? categories : categories.slice(0, 6);
   if (!visible.length) return `<div class="hw9-empty-state">${icon("book")}<h3>아직 단어가 없어요</h3><p>보호자 도구에서 첫 단어를 추가하면 바로 학습할 수 있어요.</p><button class="hw9-button hw9-button-secondary" type="button" data-hw9-action="parent">단어 추가하기</button></div>`;
   return `<div class="hw9-category-list">${visible.map((category) => `<button type="button" class="hw9-category-row" data-hw9-category="${escapeHtml(category.id)}"><span class="hw9-category-index" aria-hidden="true">${category.emoji ? escapeHtml(category.emoji) : icon("book")}</span><span><strong>${escapeHtml(category.name)}</strong><small>${category.count}개 단어</small></span>${icon("play")}</button>`).join("")}</div>${categories.length > 6 ? `<button type="button" class="hw9-text-button" data-hw9-action="toggle-categories">${app.showAllCategories ? "간단히 보기" : `카테고리 전체 ${categories.length}개 보기`} ${icon("chevron")}</button>` : ""}`;

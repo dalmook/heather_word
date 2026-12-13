@@ -175,3 +175,16 @@ export function withPublishedVocabulary(categories, words, demo = false) {
   for(const w of PUBLISHED_WORDS) items.set(w.id,{...w});
   return {categories:[...cats.values()],words:[...items.values()].sort((a,b)=>a.word.localeCompare(b.word))};
 }
+
+// The main shell reads a storage envelope that intentionally excludes base
+// curriculum. Add the same read-only overlay without writing to storage.
+export function withPublishedEnvelope(raw, demo = false) {
+  const envelope = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};
+  if (demo) return envelope;
+  const categories = Array.isArray(envelope.categories) ? envelope.categories.filter(c => c?.id) : [];
+  const words = Array.isArray(envelope.words) ? envelope.words.filter(w => w?.id) : [];
+  return {...envelope,...withPublishedVocabulary(categories,words)};
+}
+export function prioritizePublishedCategory(categories) {
+  return [...categories.filter(c=>isPublishedCategory(c.id)),...categories.filter(c=>!isPublishedCategory(c.id))];
+}
